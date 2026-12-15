@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142124">
+<title>Un nacimiento en casa · UPS</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="Vista tridimensional del nacimiento"></main>
+<section id="interface">
+<header>
+<div><p class="identity">UPS · Ruta del Pesebre</p><h1>Un nacimiento en casa</h1></div>
+<button id="share" class="quiet">Compartir enlace</button>
+</header>
+<section id="welcome" class="panel">
+<h2>La Navidad va contigo.</h2>
+<p>Ocho figuras del pesebre salesiano, en el espacio que tú elijas. Mueve la vista con un dedo.</p>
+<div class="actions">
+<button id="start" disabled>Ver en mi casa</button>
+<button id="prepareApple" hidden>Preparar AR para iPhone / iPad</button>
+<a id="appleLink" rel="ar" download="nacimiento.usdz" class="appleLink" hidden><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">Abrir nacimiento en AR</a>
+</div>
+<p id="status" role="status">Preparando el nacimiento…</p>
+</section>
+<section id="arControls" hidden>
+<p id="arStatus" role="status">Apunta al suelo y mueve lentamente el teléfono.</p>
+<div class="controlRow">
+<button id="replace" class="quiet" disabled>Recolocar</button>
+<button id="rotate" class="quiet" disabled>Girar 45°</button>
+<button id="exit" class="quiet">Salir</button>
+</div>
+<label id="sizeLabel" hidden>Tamaño <input id="scale" type="range" min=".5" max="1.8" step=".05" value="1"></label>
+</section>
+<div id="sharePanel" class="panel sharePanel" hidden><label for="shareUrl">Enlace del nacimiento</label><input id="shareUrl" readonly><button id="closeShare">Cerrar</button></div>
+</section>
+<noscript>Activa JavaScript para ver el nacimiento.</noscript>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2b">
+  <title>Nacimiento Multimedia 4D · Cardboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="scene" aria-label="Nacimiento virtual tridimensional"></main>
+  <section id="hud" aria-label="Controles de la experiencia">
+    <p class="eyebrow">UPS · Ruta del Pesebre</p>
+    <h1>Una noche en Belén</h1>
+    <p>Explora el nacimiento en realidad virtual. Observa al Niño Jesús, María, José y el ángel anunciador.</p>
+    <div class="buttons">
+      <button id="cardboard" disabled>Entrar a Cardboard</button>
+      <button id="webxr" class="secondary" disabled>Visor WebXR</button>
+      <button id="fullscreen" class="secondary" disabled>Pantalla completa</button>
+    </div>
+    <p class="help">Arrastra para mirar en PC. En Cardboard, gira suavemente la cabeza. Pulsa Esc para salir.</p>
+    <p id="status" role="status">Cargando escena 3D…</p>
+  </section>
+  <div id="vrControls" aria-label="Controles Cardboard">
+    <button id="recenter" class="secondary">Centrar vista</button>
+    <button id="fullscreenFloat" class="secondary">Pantalla completa</button>
+    <button id="exit" class="secondary">Salir</button>
+  </div>
+  <div id="rotateNotice" role="status" aria-live="polite">
+    <strong>Gira el teléfono a horizontal</strong>
+    <p>La vista de dos ojos se activa automáticamente con la pantalla apaisada.</p>
+    <button id="retryLandscape">Intentar fijar orientación</button>
+    <button id="leavePortrait" class="secondary">Salir de Cardboard</button>
+  </div>
+  <div id="stereo-divider" aria-hidden="true"></div>
+  <p id="sensorNotice" role="status" hidden>Esperando sensor de movimiento. Si no se activa, arrastra para mirar.</p>
+</body>
+</html>
