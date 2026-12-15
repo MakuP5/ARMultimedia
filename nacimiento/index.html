@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Nacimiento Multimedia 4D</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="cameraStage" aria-label="Realidad aumentada">
+    <a-scene id="escena" embedded mindar-image="imageTargetSrc: ./targetsNacimiento.mind; maxTrack: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; alpha: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity light="type: ambient; intensity: 1.1"></a-entity>
+      <a-entity light="type: directional; intensity: 1.5" position="1 2 3"></a-entity>
+      <a-entity id="target-0" mindar-image-target="targetIndex: 0" data-nombre="Don Bosco" data-modelo="bosco.glb" data-color="#E7B449"></a-entity>
+      <a-entity id="target-1" mindar-image-target="targetIndex: 1" data-nombre="Juan Cagliero" data-modelo="juan.glb" data-color="#B94848"></a-entity>
+      <a-entity id="target-2" mindar-image-target="targetIndex: 2" data-nombre="María Auxiliadora" data-modelo="mariaauxiliadora.glb" data-color="#489CDD"></a-entity>
+      <a-entity id="target-3" mindar-image-target="targetIndex: 3" data-nombre="Pastor de Belén" data-modelo="pastor.glb" data-color="#85AF62"></a-entity>
+      <a-entity id="target-4" mindar-image-target="targetIndex: 4" data-nombre="Joven aprendiz" data-modelo="aprendiz.glb" data-color="#D98147"></a-entity>
+      <a-entity id="target-5" mindar-image-target="targetIndex: 5" data-nombre="Estudiante utrerano" data-modelo="estudiante.glb" data-color="#447BBC"></a-entity>
+      <a-entity id="target-6" mindar-image-target="targetIndex: 6" data-nombre="Artesano utrerano" data-modelo="artesano.glb" data-color="#A96C43"></a-entity>
+      <a-entity id="target-7" mindar-image-target="targetIndex: 7" data-nombre="Buey" data-modelo="buey.glb" data-color="#BD8739"></a-entity>
+      <a-entity id="target-8" mindar-image-target="targetIndex: 8" data-nombre="Burro" data-modelo="burro.glb" data-color="#8B93A2"></a-entity>
+      <a-entity id="target-9" mindar-image-target="targetIndex: 9" data-nombre="Banderas" data-modelo="banderas.glb" data-color="#E54842"></a-entity>
+      <a-entity id="target-10" mindar-image-target="targetIndex: 10" data-nombre="Virgen María" data-modelo="maria.glb" data-color="#53BCD6"></a-entity>
+      <a-entity id="target-11" mindar-image-target="targetIndex: 11" data-nombre="San José" data-modelo="jose.glb" data-color="#8D6BD1"></a-entity>
+      <a-entity id="target-12" mindar-image-target="targetIndex: 12" data-nombre="Niño Jesús" data-modelo="jesus.glb" data-color="#F5D36A"></a-entity>
+      <a-entity id="target-13" mindar-image-target="targetIndex: 13" data-nombre="Ángel anunciador" data-modelo="angel.glb" data-color="#F1E9CA"></a-entity>
+      <a-entity id="target-14" mindar-image-target="targetIndex: 14" data-nombre="Melchor" data-modelo="melchor.glb" data-color="#C55261"></a-entity>
+      <a-entity id="target-15" mindar-image-target="targetIndex: 15" data-nombre="Gaspar" data-modelo="gaspar.glb" data-color="#339C78"></a-entity>
+      <a-entity id="target-16" mindar-image-target="targetIndex: 16" data-nombre="Baltasar" data-modelo="baltasar.glb" data-color="#6448B9"></a-entity>
+    </a-scene>
+  </main>
+  <header><span class="star" aria-hidden="true">✦</span><div><h1>Nacimiento Multimedia 4D</h1><p>España · Universidad Politécnica Salesiana</p></div></header>
+  <section id="inicio" class="inicio">
+    <div><span class="emblem" aria-hidden="true">✦</span><h2>El nacimiento cobra vida</h2><p>Apunta la cámara hacia una de las figuras del pesebre.</p><button id="iniciar" disabled>Iniciar realidad aumentada</button><p id="mensaje" class="mensaje" role="status">Preparando la experiencia…</p><button id="recargar" hidden>Volver a cargar</button></div>
+  </section>
+  <footer><div><p id="estado" role="status">Cámara detenida</p><strong id="personaje" aria-live="polite">Sin personaje detectado</strong></div><button id="detener" hidden>Salir</button></footer>
+</body>
+</html>
