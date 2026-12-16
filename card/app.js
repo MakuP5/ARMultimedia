@@ -291,6 +291,14 @@ renderer.setAnimationLoop(()=>{
 for(const id of ['cardboard','webxr','fullscreen'])$(id).disabled=false;
 $('status').textContent='Escena lista. Cardboard funciona sin WebXR.';
 
+// iPhone e iPad: Quick Look carga el nacimiento USDZ mini.
+try {
+  if (document.createElement('a').relList.supports('ar')) {
+    $('appleLink').hidden = false;
+    $('status').textContent = 'Escena lista. También puedes abrir el nacimiento en AR.';
+  }
+} catch (_) {}
+
 // Modelo completo incluido en la carpeta casa.
 const miniRoot=new THREE.Group();miniRoot.position.set(0,0,-6);scene.add(miniRoot);
 (async()=>{
