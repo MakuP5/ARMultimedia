@@ -29,7 +29,7 @@
     { id: "emily-gutierrez", name: "Emily Gutierrez", level: "8", role: "Juan Cagliero" },
     { id: "kevin-machado", name: "Kevin Machado", level: "8", role: "María Auxiliadora (figura simbólica)" },
     { id: "andres-quezada", name: "Andres Quezada", level: "8", role: "Pastor de Belén" },
-    { id: "tomas-salazar", name: "Tomás Salazar", level: "8", role: "Optimización de modelos" }
+    { id: "tomas-salazar", name: "Tomás Salazar", level: "8", role: "Rediseño y optimización de personajes 3D, creación y montaje del escenario" }
   ];
 
   const $ = selector => document.querySelector(selector);
