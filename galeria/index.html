@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b27">
+  <meta name="description" content="Galería de los personajes del Nacimiento Multimedia 4D de la Universidad Politécnica Salesiana.">
+  <title>Personajes en Tamaño Real · Nacimiento Multimedia 4D</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#personajes">Saltar a los personajes</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Volver al inicio de Nacimiento Multimedia 4D">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Nacimiento Multimedia 4D<small>España · UPS 2026</small></span>
+    </a>
+    <a class="back-link" href="../index.html">Volver al inicio <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Galería del pesebre</p>
+      <h1 id="page-title">Personajes en<br><em>Tamaño Real.</em></h1>
+      <p>Acércate a cada figura del nacimiento. Selecciona un personaje para contemplarlo de manera individual y conocer su historia.</p>
+      <a class="hero-action" href="#personajes">Descubrir los personajes <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="gallery-section" id="personajes" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Uno por uno</p>
+          <h2 id="gallery-title">Elige un personaje</h2>
+        </div>
+        <p><span id="characterCount">16</span> figuras componen esta galería. Pulsa una imagen para verla en detalle.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <noscript>Activa JavaScript para explorar la galería de personajes.</noscript>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Nacimiento Multimedia 4D · España 2026</strong><span>Universidad Politécnica Salesiana · Sede Cuenca</span></div>
+    <a href="#personajes">Volver a la galería ↑</a>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerName">
+    <div class="viewer-shell">
+      <div class="viewer-topbar">
+        <span id="viewerCounter" aria-live="polite"></span>
+        <button class="icon-button close-button" id="closeViewer" type="button" aria-label="Cerrar detalle">×</button>
+      </div>
+      <div class="viewer-content">
+        <button class="nav-button previous" id="previousCharacter" type="button" aria-label="Ver personaje anterior">←</button>
+        <figure class="character-detail">
+          <div class="detail-image-wrap" id="detailImageWrap">
+            <img id="viewerImage" alt="">
+            <div class="image-placeholder" id="viewerPlaceholder" hidden>
+              <span class="placeholder-star" aria-hidden="true">✦</span>
+              <span id="viewerInitials"></span>
+              <small>Fotografía próximamente</small>
+            </div>
+          </div>
+          <figcaption>
+            <p class="detail-role" id="viewerRole"></p>
+            <h2 id="viewerName"></h2>
+            <p id="viewerDescription"></p>
+          </figcaption>
+        </figure>
+        <button class="nav-button next" id="nextCharacter" type="button" aria-label="Ver personaje siguiente">→</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
