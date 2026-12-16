@@ -82,7 +82,11 @@ function prepareTarget(anchor) {
     visible.add(anchor);
     if (!loading) {
       loading = true;
-      model.setAttribute("gltf-model", "url(./modelos/" + anchor.dataset.modelo + ")");
+      const modelName = anchor.dataset.modelo;
+      const modelUrl = modelName.startsWith("../")
+        ? new URL(modelName, location.href).href
+        : new URL("./modelos/" + modelName, location.href).href;
+      model.setAttribute("gltf-model", "url(" + modelUrl + ")");
     }
     updateHUD();
   });

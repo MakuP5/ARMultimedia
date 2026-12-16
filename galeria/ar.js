@@ -91,7 +91,9 @@ framePreview();
 const loader = new GLTFLoader();
 const modelReady = (async () => {
   try {
-    const url = new URL(`${MODEL_DIRECTORY}${characterId}.glb`, location.href);
+    const url = characterId === "maria"
+      ? new URL("../modelos/Virgen_Maria.glb", location.href)
+      : new URL(`${MODEL_DIRECTORY}${characterId}.glb`, location.href);
     const gltf = await loader.loadAsync(url.href);
     const model = gltf.scene;
     model.updateMatrixWorld(true);

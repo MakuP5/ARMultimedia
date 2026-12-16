@@ -16,7 +16,6 @@
     { id: "martin-juela", name: "Martín Juela", level: "7", role: "Joven aprendiz de Utrera" },
     { id: "joao-jara", name: "Joao Jara", level: "7", role: "Joven estudiante de Utrera" },
     { id: "pedro-calle", name: "Pedro Calle", level: "7", role: "Artesano utrerano" },
-    { id: "diego-mendieta", name: "Diego Mendieta", level: "7", role: "Buey" },
     { id: "cristian-arevalo", name: "Cristian Arévalo", level: "7", role: "Burro" },
     { id: "samantha-pelaez", name: "Samantha Pelaez", level: "8", role: "Virgen María" },
     { id: "jonathan-arrobo", name: "Jonathan Arrobo", level: "8", role: "San José" },
@@ -28,7 +27,6 @@
     { id: "nahim-pauta", name: "Nahim Pauta", level: "8", role: "Don Bosco" },
     { id: "emily-gutierrez", name: "Emily Gutierrez", level: "8", role: "Juan Cagliero" },
     { id: "kevin-machado", name: "Kevin Machado", level: "8", role: "María Auxiliadora (figura simbólica)" },
-    { id: "andres-quezada", name: "Andres Quezada", level: "8", role: "Pastor de Belén" },
     { id: "tomas-salazar", name: "Tomás Salazar", level: "8", role: "Rediseño y optimización de personajes 3D, creación y montaje del escenario" }
   ];
 
