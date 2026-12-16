@@ -7,8 +7,8 @@
   const mentor = {
     id: "mak-calle",
     name: "Mak Calle",
-    level: "Coordinación",
-    role: "Docente XR",
+    level: "docente",
+    role: "Tutor · Docente XR",
     description: "Dirección, acompañamiento y articulación de las experiencias de realidad extendida del Nacimiento Multimedia 4D."
   };
 
@@ -34,7 +34,11 @@
 
   const $ = selector => document.querySelector(selector);
   const initialsFor = name => name.split(" ").map(word => word[0]).slice(0, 2).join("").toUpperCase();
-  const levelLabel = level => level === "7" ? "7.º nivel" : "8.º nivel";
+  const levelLabel = level => level === "7"
+    ? "7.º nivel"
+    : level === "8"
+      ? "8.º nivel"
+      : "Docente";
 
   function loadPhoto(image, id, placeholder) {
     let index = 0;
@@ -49,22 +53,6 @@
     image.onload = () => { image.hidden = false; placeholder.hidden = true; };
     image.onerror = tryNext;
     tryNext();
-  }
-
-  function renderMentor() {
-    const card = $("#mentorCard");
-    card.innerHTML = `
-      <div class="mentor-photo">
-        <img alt="${mentor.name}" loading="eager">
-        <div class="mentor-placeholder" hidden><strong>${initialsFor(mentor.name)}</strong><small>Fotografía próximamente</small></div>
-      </div>
-      <div class="mentor-copy">
-        <span class="label">Dirección del proyecto</span>
-        <h3>${mentor.name}</h3>
-        <p>${mentor.description}</p>
-        <span class="role">${mentor.role}</span>
-      </div>`;
-    loadPhoto(card.querySelector("img"), mentor.id, card.querySelector(".mentor-placeholder"));
   }
 
   function createStudentCard(student, index) {
@@ -86,9 +74,8 @@
     return article;
   }
 
-  renderMentor();
   const grid = $("#creditsGrid");
-  grid.append(...students.map(createStudentCard));
+  grid.append(...[...students, mentor].map(createStudentCard));
   $("#peopleCount").textContent = students.length + 1;
 
   const revealObserver = new IntersectionObserver(entries => {
