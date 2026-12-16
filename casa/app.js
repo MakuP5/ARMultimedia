@@ -207,13 +207,13 @@ function resize(){
 window.addEventListener('resize',resize);resize();
 function searchAgain(){
  placed=false;candidate=null;stableSince=0;readyAfter=performance.now()+800;
- pesebre.visible=false;if(miniLoaded)miniRoot.visible=false;reticle.visible=false;
+ pesebre.visible=false;if(sarriaLoaded)sarriaRoot.visible=false;reticle.visible=false;
  $('replace').disabled=true;$('rotate').disabled=true;$('sizeLabel').hidden=true;
  $('arStatus').textContent='Apunta al suelo y mueve lentamente el teléfono.';
 }
 function place(){
  if(!session||placed||!candidate||!reticle.visible)return;
- const root=miniLoaded?miniRoot:pesebre;
+ const root=sarriaLoaded?sarriaRoot:pesebre;
  root.position.copy(point);root.rotation.set(0,Math.atan2(viewerPos.x-point.x,viewerPos.z-point.z),0);
  root.scale.setScalar(BASE_SCALE*scaleFactor);root.visible=true;placed=true;reticle.visible=false;
  $('replace').disabled=false;$('rotate').disabled=false;$('sizeLabel').hidden=false;
@@ -245,16 +245,16 @@ async function enterAR(){
 function endAR(){
  hitSource?.cancel();hitSource=null;session=null;starting=false;placed=false;reticle.visible=false;
  document.body.classList.remove('inAR');$('arControls').hidden=true;
- if(miniLoaded){miniRoot.visible=true;miniRoot.position.set(0,.116,0);miniRoot.rotation.set(0,0,0);miniRoot.scale.setScalar(1);pesebre.visible=false;}
- else{pesebre.visible=true;pesebre.position.set(0,0,0);pesebre.rotation.set(0,0,0);pesebre.scale.setScalar(1);miniRoot.visible=false;}
+ if(sarriaLoaded){sarriaRoot.visible=true;sarriaRoot.position.set(0,.116,0);sarriaRoot.rotation.set(0,0,0);sarriaRoot.scale.setScalar(1);pesebre.visible=false;}
+ else{pesebre.visible=true;pesebre.position.set(0,0,0);pesebre.rotation.set(0,0,0);pesebre.scale.setScalar(1);sarriaRoot.visible=false;}
  controls.enabled=true;scene.background=previewBackground;previewFloor.visible=true;
  camera.position.set(4.5,3.6,7.5);controls.target.set(0,.65,0);controls.update();previewAspect=null;resize();
  status.textContent='Vista 3D lista. Puedes volver a colocar el nacimiento.';
 }
 $('start').addEventListener('click',enterAR);
 $('replace').addEventListener('click',searchAgain);
-$('rotate').addEventListener('click',()=>{if(placed){const root=miniLoaded?miniRoot:pesebre;root.rotation.y+=Math.PI/4;}});
-$('scale').addEventListener('input',e=>{scaleFactor=Number(e.target.value);if(placed){const root=miniLoaded?miniRoot:pesebre;root.scale.setScalar(BASE_SCALE*scaleFactor);}});
+$('rotate').addEventListener('click',()=>{if(placed){const root=sarriaLoaded?sarriaRoot:pesebre;root.rotation.y+=Math.PI/4;}});
+$('scale').addEventListener('input',e=>{scaleFactor=Number(e.target.value);if(placed){const root=sarriaLoaded?sarriaRoot:pesebre;root.scale.setScalar(BASE_SCALE*scaleFactor);}});
 $('exit').addEventListener('click',()=>session?.end());
 $('arControls').addEventListener('beforexrselect',e=>e.preventDefault());
 function updateHit(time,frame){
@@ -279,10 +279,10 @@ function updateHit(time,frame){
  if(AUTO_PLACE&&time>=readyAfter&&time-stableSince>850)place();
 }
 
-// 5. iOS: Quick Look usa el USDZ preparado incluido en la carpeta casa.
+// 5. iOS: Quick Look usa el USDZ completo incluido en la carpeta casa.
 $('prepareApple').hidden=true;
 $('prepareApple').addEventListener('click',()=>{
- $('appleLink').href='./nacimiento.usdz?v=20261216';$('appleLink').hidden=false;
+ $('appleLink').href='./Nacimiento_Sarria_AR.usdz?v=20261216a';$('appleLink').hidden=false;
  status.textContent='Pulsa «Abrir nacimiento en AR» para colocarlo con Quick Look.';
 });
 async function detectSupport(){
@@ -291,7 +291,7 @@ async function detectSupport(){
  compatible=ar||apple;$('start').disabled=!ar;$('start').hidden=!ar;
  $('prepareApple').hidden=true;
  if(apple){
-  $('appleLink').href='./nacimiento.usdz?v=20261216';$('appleLink').hidden=false;
+  $('appleLink').href='./Nacimiento_Sarria_AR.usdz?v=20261216a';$('appleLink').hidden=false;
   status.textContent='Pulsa «Abrir nacimiento en AR» para verlo con Quick Look.';
  }
  if(!ar&&!apple)status.textContent='Vista 3D disponible. Para colocar en el suelo, abre el enlace en un móvil compatible.';
@@ -313,11 +313,11 @@ renderer.setAnimationLoop((time,frame)=>{
 });
 
 // Modelo principal incluido en la carpeta casa.
-const miniRoot=new THREE.Group();miniRoot.name='NacimientoMini';scene.add(miniRoot);
-let miniLoaded=false;
-async function loadMiniNacimiento(){
+const sarriaRoot=new THREE.Group();sarriaRoot.name='Nacimiento_Sarria_AR';scene.add(sarriaRoot);
+let sarriaLoaded=false;
+async function loadSarriaNacimiento(){
  try{
-  const gltf=await loader.loadAsync('./NacimientoMini.glb');
+  const gltf=await loader.loadAsync('./Nacimiento_Sarria_AR.glb?v=20261216a');
   const model=gltf.scene;model.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(model);
   const dim=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -325,8 +325,10 @@ async function loadMiniNacimiento(){
   const scale=Math.min(5/Math.max(dim.x,.001),2.4/Math.max(dim.y,.001),3.5/Math.max(dim.z,.001));
   const fit=new THREE.Group();fit.scale.setScalar(scale);
   fit.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);fit.add(model);
-  miniRoot.add(fit);miniRoot.position.set(0,.116,0);miniLoaded=true;pesebre.visible=false;
-  console.info('NacimientoMini.glb cargado como modelo principal.');
- }catch(e){console.warn('No se pudo cargar NacimientoMini.glb; se conserva la vista alternativa.',e);miniRoot.visible=false;}
+  sarriaRoot.add(fit);sarriaRoot.position.set(0,.116,0);sarriaLoaded=true;pesebre.visible=false;
+  console.info('Nacimiento_Sarria_AR.glb cargado como modelo principal.');
+ }catch(e){console.warn('No se pudo cargar Nacimiento_Sarria_AR.glb; se conserva la vista alternativa.',e);sarriaRoot.visible=false;}
 }
-const miniReady=loadMiniNacimiento();
+const sarriaReady=loadSarriaNacimiento();
+
+// La selección y colocación usan el modelo Sarria si está disponible.

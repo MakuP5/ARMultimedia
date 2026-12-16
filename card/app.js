@@ -292,10 +292,10 @@ for(const id of ['cardboard','webxr','fullscreen'])$(id).disabled=false;
 $('status').textContent='Escena lista. Cardboard funciona sin WebXR.';
 
 // Modelo completo incluido en la carpeta casa.
-const miniRoot=new THREE.Group();miniRoot.position.set(0,0,-6);scene.add(miniRoot);
+const sarriaRoot=new THREE.Group();sarriaRoot.position.set(0,0,-6);scene.add(sarriaRoot);
 (async()=>{
  try{
-  const gltf=await new GLTFLoader().loadAsync('../casa/NacimientoMini.glb');
+  const gltf=await new GLTFLoader().loadAsync('../casa/Nacimiento_Sarria_AR.glb?v=20261216a');
   const model=gltf.scene;model.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(model);
   const dim=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -303,7 +303,7 @@ const miniRoot=new THREE.Group();miniRoot.position.set(0,0,-6);scene.add(miniRoo
   const scale=Math.min(5.5/Math.max(dim.x,.001),2.8/Math.max(dim.y,.001),3.5/Math.max(dim.z,.001));
   const fit=new THREE.Group();fit.scale.setScalar(scale);
   fit.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);fit.add(model);
-  miniRoot.add(fit);stable.visible=false;
+  sarriaRoot.add(fit);stable.visible=false;
   if($('status'))$('status').textContent='Nacimiento completo cargado.';
- }catch(e){console.warn('No se pudo cargar NacimientoMini.glb; se conserva el pesebre alternativo.',e);miniRoot.visible=false;}
+ }catch(e){console.warn('No se pudo cargar Nacimiento_Sarria_AR.glb; se conserva el pesebre alternativo.',e);sarriaRoot.visible=false;}
 })();
