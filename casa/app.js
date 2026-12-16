@@ -291,7 +291,7 @@ async function detectSupport(){
  compatible=ar||apple;$('start').disabled=!ar;$('start').hidden=!ar;
  $('prepareApple').hidden=true;
  if(apple){
-  $('appleLink').href='./Nacimiento_Sarria_AR.usdz?v=20261216a';$('appleLink').hidden=false;
+  $('appleLink').href='./Nacimiento_Sarria_AR.usdz';$('appleLink').hidden=false;
   status.textContent='Pulsa «Abrir nacimiento en AR» para verlo con Quick Look.';
  }
  if(!ar&&!apple)status.textContent='Vista 3D disponible. Para colocar en el suelo, abre el enlace en un móvil compatible.';
