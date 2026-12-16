@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08131d">
+  <meta name="description" content="Créditos del Nacimiento Multimedia 4D, creado por estudiantes de Diseño Multimedia de la Universidad Politécnica Salesiana.">
+  <title>Créditos · Nacimiento Multimedia 4D</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#equipo">Saltar al equipo</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Volver al inicio de Nacimiento Multimedia 4D">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Nacimiento Multimedia 4D<small>España · UPS 2026</small></span>
+    </a>
+    <a class="back-link" href="../index.html">Volver al inicio <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">Detrás de cada personaje</p>
+      <h1 id="pageTitle">El equipo que dio<br><em>vida al nacimiento.</em></h1>
+      <p>Una experiencia creada entre diseño, tecnología, narración y espíritu salesiano. Conoce a las personas que hicieron posible cada figura.</p>
+      <a class="hero-action" href="#equipo">Conocer al equipo <span aria-hidden="true">↓</span></a>
+      <p class="interaction-hint"><span aria-hidden="true">✦</span> Mueve el cursor sobre el cielo</p>
+    </section>
+
+    <section class="credits-section" id="equipo" aria-labelledby="teamTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Créditos del proyecto</p><h2 id="teamTitle">Talento que deja huella</h2></div>
+        <p><span id="peopleCount">18</span> personas, una historia compartida.</p>
+      </div>
+
+      <article class="mentor-card reveal" id="mentorCard"></article>
+
+      <div class="filters" aria-label="Filtrar integrantes">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter" data-filter="7">Séptimo nivel</button>
+        <button type="button" class="filter" data-filter="8">Octavo nivel</button>
+      </div>
+
+      <div class="credits-grid" id="creditsGrid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No hay integrantes en este filtro.</p>
+      <noscript>Activa JavaScript para consultar los créditos del proyecto.</noscript>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Nacimiento Multimedia 4D · España 2026</strong><span>Universidad Politécnica Salesiana · Sede Cuenca · Diseño Multimedia</span></div>
+    <a href="#equipo">Volver al equipo ↑</a>
+  </footer>
+</body>
+</html>
