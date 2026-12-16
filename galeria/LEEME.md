@@ -13,3 +13,14 @@ Nombres esperados:
 Ejemplos: `marcadores/bosco.webp`, `marcadores/maria.png`, `marcadores/jesus.jpg`.
 
 No es necesario modificar el HTML ni JavaScript al subir las fotos. Si una imagen todavía no existe, la galería muestra automáticamente una ficha provisional.
+
+## Realidad aumentada individual
+
+Cada ficha enlaza a `ar.html?personaje=nombre`. La escena carga únicamente el modelo correspondiente desde `nacimiento/modelos/`, lo ajusta a tamaño real aproximado y ofrece:
+
+- vista 3D con rotación;
+- colocación sobre el suelo mediante WebXR en Android compatible;
+- conversión a USDZ para AR Quick Look en iPhone y iPad;
+- controles para recolocar, girar y ajustar el tamaño.
+
+La realidad aumentada necesita HTTPS y conexión a Internet para cargar Three.js desde el CDN.

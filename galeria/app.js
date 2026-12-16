@@ -31,7 +31,7 @@
   let activeIndex = 0;
   let previouslyFocused = null;
 
-  const initialsFor = (name) => name.split(" ").filter(word => !["de", "del"].includes(word.toLowerCase())).map(word => word[0]).slice(0, 2).join("");
+  const initialsFor = (name) => name.split(" ").filter(word => !["de", "del"].includes(word.toLowerCase())).map(word => word[0]).slice(0, 2).join("").toUpperCase();
 
   function loadPhoto(image, id, onMissing) {
     let extensionIndex = 0;
@@ -82,6 +82,8 @@
     $("#viewerRole").textContent = character.role;
     $("#viewerName").textContent = character.name;
     $("#viewerDescription").textContent = character.description;
+    $("#viewerARLink").href = `ar.html?personaje=${character.id}`;
+    $("#viewerARLink").setAttribute("aria-label", `Ver a ${character.name} en realidad aumentada`);
     $("#viewerInitials").textContent = initialsFor(character.name);
     viewerPlaceholder.hidden = true;
     viewerImage.alt = `Fotografía de ${character.name}`;
