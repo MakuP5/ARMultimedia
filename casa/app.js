@@ -282,7 +282,7 @@ function updateHit(time,frame){
 // 5. iOS: Quick Look usa el USDZ preparado incluido en la carpeta casa.
 $('prepareApple').hidden=true;
 $('prepareApple').addEventListener('click',()=>{
- $('appleLink').href='./nacimiento.usdz';$('appleLink').hidden=false;
+ $('appleLink').href='./nacimiento.usdz?v=20261216';$('appleLink').hidden=false;
  status.textContent='Pulsa «Abrir nacimiento en AR» para colocarlo con Quick Look.';
 });
 async function detectSupport(){
@@ -291,7 +291,7 @@ async function detectSupport(){
  compatible=ar||apple;$('start').disabled=!ar;$('start').hidden=!ar;
  $('prepareApple').hidden=true;
  if(apple){
-  $('appleLink').href='./nacimiento.usdz';$('appleLink').hidden=false;
+  $('appleLink').href='./nacimiento.usdz?v=20261216';$('appleLink').hidden=false;
   status.textContent='Pulsa «Abrir nacimiento en AR» para verlo con Quick Look.';
  }
  if(!ar&&!apple)status.textContent='Vista 3D disponible. Para colocar en el suelo, abre el enlace en un móvil compatible.';
