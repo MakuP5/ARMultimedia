@@ -3,31 +3,34 @@
 
   const PHOTO_DIRECTORY = "./fotos/";
   const PHOTO_EXTENSIONS = ["webp", "png", "jpg", "jpeg"];
+  const DEFAULT_SPECIALTY = "Diseño Multimedia";
+  const DEFAULT_DESCRIPTION = "Un apasionado por la creación.";
 
   const mentor = {
     id: "mak-calle",
     name: "Mak Calle",
     level: "docente",
-    role: "Tutor · Docente XR",
-    description: "Dirección, acompañamiento y articulación de las experiencias de realidad extendida del Nacimiento Multimedia 4D."
+    role: "Tutor XR",
+    specialty: "Realidad aumentada, programación y videojuegos",
+    description: "Me apasiona crear experiencias interactivas con elementos virtuales."
   };
 
   const students = [
-    { id: "martin-juela", name: "Martín Juela", level: "7", role: "Joven aprendiz de Utrera" },
-    { id: "joao-jara", name: "Joao Jara", level: "7", role: "Joven estudiante de Utrera" },
+    { id: "martin-juela", name: "Martín Juela", level: "7", role: "Joven aprendiz de Utrera", specialty: "Programación, videojuegos y modelado 3D", description: "Me apasiona diseñar y programar páginas web con experiencias inmersivas." },
+    { id: "joao-jara", name: "Joao Jara", level: "7", role: "Joven estudiante de Utrera", specialty: "Programación, videojuegos y modelado 3D" },
     { id: "pedro-calle", name: "Pedro Calle", level: "7", role: "Artesano utrerano" },
     { id: "cristian-arevalo", name: "Cristian Arévalo", level: "7", role: "Burro" },
     { id: "samantha-pelaez", name: "Samantha Pelaez", level: "8", role: "Virgen María" },
     { id: "jonathan-arrobo", name: "Jonathan Arrobo", level: "8", role: "San José" },
-    { id: "josbelt-narvaez", name: "Josbelt Narvaez", level: "8", role: "Niño Jesús" },
+    { id: "josbelt-narvaez", name: "Josbelt Narvaez", level: "8", role: "Niño Jesús", specialty: "Diseño, animación y modelado 3D", description: "Me gusta crear objetos en 3D, complementarlos con animación e imprimirlos." },
     { id: "daniel-velecela", name: "Daniel Velecela", level: "8", role: "Ángel anunciador" },
-    { id: "juan-laverde", name: "Juan Laverde", level: "8", role: "Melchor" },
-    { id: "angelica-coraisaca", name: "Angelica Coraisaca", level: "8", role: "Gaspar" },
-    { id: "pamela-campoverde", name: "Pamela Campoverde", level: "8", role: "Baltasar" },
-    { id: "nahim-pauta", name: "Nahim Pauta", level: "8", role: "Don Bosco" },
-    { id: "emily-gutierrez", name: "Emily Gutierrez", level: "8", role: "Juan Cagliero" },
-    { id: "kevin-machado", name: "Kevin Machado", level: "8", role: "María Auxiliadora (figura simbólica)" },
-    { id: "tomas-salazar", name: "Tomás Salazar", level: "8", role: "Rediseño y optimización de personajes 3D, creación y montaje del escenario" }
+    { id: "juan-laverde", name: "Juan Laverde", level: "8", role: "Diseño de impresos" },
+    { id: "angelica-coraisaca", name: "Angélica Coraisaca", level: "8", role: "Gaspar · Rey Mago", specialty: "Diseño gráfico, ilustración y animación", description: "Me gusta dar vida a ideas mediante la ilustración, el diseño y la animación." },
+    { id: "pamela-campoverde", name: "Pamela Campoverde", level: "8", role: "Baltazar · Rey Mago", specialty: "Diseño gráfico, ilustración y animación", description: "Me gusta el manejo de redes sociales." },
+    { id: "nahim-pauta", name: "Nahim Pauta", level: "8", role: "Don Bosco", specialty: "Diseño gráfico, programación y producción", description: "Me gusta el arte en general y también su creación, desde películas hasta ilustraciones." },
+    { id: "emily-gutierrez", name: "Emily Gutiérrez", level: "8", role: "Juan Cagliero", specialty: "Diseño y modelado 3D", description: "Me apasiona crear proyectos artísticos." },
+    { id: "kevin-machado", name: "Kevin Machado", level: "8", role: "María Auxiliadora", specialty: "Diseño Multimedia y experiencias interactivas", description: "Creativo, curioso y apasionado por la tecnología y la realidad aumentada." },
+    { id: "tomas-salazar", name: "Tomás Salazar", level: "8", role: "Rediseño y optimización de personajes", specialty: "Diseño y animación 3D, motion graphics, producción audiovisual y realidad extendida (XR)", description: "Hago animación 3D, motion graphics, experiencias inmersivas con distintas tecnologías y producción audiovisual." }
   ];
 
   const $ = selector => document.querySelector(selector);
@@ -66,7 +69,11 @@
       <div class="member-copy">
         <span class="member-level">${levelLabel(student.level)}</span>
         <h3>${student.name}</h3>
-        <p class="member-role">${student.role}</p>
+        <div class="member-details">
+          <div class="member-detail member-character"><span>Personaje modelado</span><p>${student.role}</p></div>
+          <div class="member-detail"><span>Especialidad</span><p>${student.specialty || DEFAULT_SPECIALTY}</p></div>
+          <div class="member-detail"><span>Autodescripción</span><p>${student.description || DEFAULT_DESCRIPTION}</p></div>
+        </div>
       </div>`;
     loadPhoto(article.querySelector("img"), student.id, article.querySelector(".member-placeholder"));
     return article;
