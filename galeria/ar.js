@@ -3,6 +3,10 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const MODEL_DIRECTORY = "../nacimiento/modelos/";
+const MODEL_FILES = {
+  jose: "JoséOp.glb",
+  jesus: "Niño_Jesús.glb"
+};
 const AUTO_PLACE = true;
 const characters = {
   bosco: { name: "Don Bosco", role: "Tradición salesiana", height: 1.72 },
@@ -89,11 +93,13 @@ function framePreview() {
 framePreview();
 
 const loader = new GLTFLoader();
+const modelFilename = MODEL_FILES[characterId] || `${characterId}.glb`;
+const modelPath = characterId === "maria"
+  ? "../modelos/Virgen_Maria.glb"
+  : `${MODEL_DIRECTORY}${modelFilename}`;
 const modelReady = (async () => {
   try {
-    const url = characterId === "maria"
-      ? new URL("../modelos/Virgen_Maria.glb", location.href)
-      : new URL(`${MODEL_DIRECTORY}${characterId}.glb`, location.href);
+    const url = new URL(modelPath, location.href);
     const gltf = await loader.loadAsync(url.href);
     const model = gltf.scene;
     model.updateMatrixWorld(true);
@@ -113,7 +119,7 @@ const modelReady = (async () => {
     $("status").textContent = "Vista 3D lista. Gira el personaje con un dedo.";
     return true;
   } catch (error) {
-    console.error(`No se pudo cargar ${characterId}.glb`, error);
+    console.error(`No se pudo cargar ${modelPath}`, error);
     $("status").textContent = "No se pudo cargar el modelo de este personaje.";
     return false;
   }
