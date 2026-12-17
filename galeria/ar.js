@@ -293,15 +293,19 @@ $("exit").addEventListener("click", () => session?.end());
 $("arControls").addEventListener("beforexrselect", event => event.preventDefault());
 
 async function detectSupport() {
-  const loaded = await modelReady;
-  let webXR = false;
-  try { webXR = Boolean(navigator.xr && await navigator.xr.isSessionSupported("immersive-ar")); } catch (_) {}
   let appleAR = false;
   try { appleAR = document.createElement("a").relList.supports("ar"); } catch (_) {}
-  $("start").disabled = !(loaded && webXR);
-  $("start").hidden = !webXR;
   $("appleLink").hidden = !appleAR;
-  if (appleAR) $("status").textContent = "Pulsa «Abrir personaje en AR» para colocarlo.";
+
+  let webXR = false;
+  try { webXR = Boolean(navigator.xr && await navigator.xr.isSessionSupported("immersive-ar")); } catch (_) {}
+  $("start").hidden = !webXR;
+  $("start").disabled = true;
+
+  const loaded = await modelReady;
+  $("start").disabled = !(loaded && webXR);
+  if (appleAR && loaded) $("status").textContent = "Pulsa «Abrir personaje en AR» para colocarlo.";
+  else if (appleAR) $("status").textContent = "La vista 3D no se cargó; puedes abrir el USDZ en AR.";
   if (!webXR && !appleAR && loaded) $("status").textContent = "Vista 3D disponible. Abre esta página en un móvil compatible para usar AR.";
 }
 detectSupport();

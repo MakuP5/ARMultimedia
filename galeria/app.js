@@ -2,7 +2,7 @@
   "use strict";
 
   const PHOTO_DIRECTORY = "../marcadores/";
-  const PHOTO_EXTENSIONS = ["webp", "png", "jpg", "jpeg"];
+  const PHOTO_EXTENSIONS = ["png", "webp", "jpg", "jpeg"];
 
   const characters = [
     { id: "bosco", name: "Don Bosco", role: "Tradición salesiana", description: "San Juan Bosco acompaña este nacimiento como símbolo de educación, cercanía y esperanza. Su misión puso a los jóvenes en el centro y dio origen a una obra que llegó desde Turín hasta España y el mundo." },
