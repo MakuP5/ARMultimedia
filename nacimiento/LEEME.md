@@ -17,8 +17,8 @@ Cada GLB de modelos/ contiene un cubo de color con animación de rotación. Sust
 |8|Burro|burro.glb|
 |9|Banderas|banderas.glb|
 |10|Virgen María|maria.glb|
-|11|San José|jose.glb|
-|12|Niño Jesús|jesus.glb|
+|11|San José|JoséOp.glb|
+|12|Niño Jesús|Niño_Jesús.glb|
 |13|Ángel anunciador|angel.glb|
 |14|Melchor|melchor.glb|
 |15|Gaspar|gaspar.glb|
