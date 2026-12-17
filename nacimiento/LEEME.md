@@ -25,7 +25,7 @@ Cada GLB de modelos/ contiene un cubo de color con animación de rotación. Sust
 |16|Baltasar|baltasar.glb|
 
 ## Ejecutar
-Abre con Live Server en localhost o publica todos los archivos en GitHub Pages (HTTPS para cámara móvil). Requiere Internet para A-Frame y MindAR. Pulsa Iniciar, autoriza cámara y apunta a cada figura. Hasta dos marcadores simultáneos; para equipos lentos cambia maxTrack a 1. El archivo .mind original no fue modificado. No se incluyen audios todavía. No se ha probado con una cámara física.
+Abre con Live Server en localhost o publica todos los archivos en GitHub Pages (HTTPS para cámara móvil). Requiere Internet para A-Frame y MindAR. Pulsa Iniciar, autoriza cámara y apunta a cada figura. Hasta cuatro marcadores simultáneos; para equipos lentos reduce maxTrack a 1 o 2. El archivo .mind original no fue modificado. No se incluyen audios todavía. No se ha probado con una cámara física.
 
 ## Ajuste de modelos
 Exporta GLB 2.0 con texturas y animaciones embebidas, preferiblemente sin compresiones que requieran decodificadores adicionales, con el personaje vertical en eje Y y frontal hacia +Z. No entregues recursos externos. Si hace falta, añade data-fit="0.7" al anclaje en index.html para alterar el tamaño relativo (por defecto 0.65).

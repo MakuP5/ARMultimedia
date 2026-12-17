@@ -47,10 +47,20 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
 .credits-experience{grid-column:1/-1;min-height:220px;background:radial-gradient(circle at 85% 15%,#e7bd7820,transparent 28%),linear-gradient(135deg,#1d303cfa,#211d2be8)}
 .experience{display:flex;flex-direction:column;background:linear-gradient(165deg,#1d303cfa,#111f29e8);border:1px solid var(--line);border-radius:14px;padding:23px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;min-height:270px}
 .experience:hover,.experience:focus-within{transform:translateY(-5px);border-color:#e7bd78a8;box-shadow:0 15px 40px #0005}
+.experience:before{content:'';position:absolute;width:220px;height:220px;right:-55px;bottom:-45px;border-radius:50%;background:radial-gradient(circle,#e7bd7824 0,transparent 68%);pointer-events:none}
+.experience>:not(.experience-art){position:relative;z-index:2}
 .experience .type{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.11em;font-size:10px;font-weight:700;margin-bottom:12px}.experience h3{font-family:var(--serif);font-size:clamp(24px,2.5vw,33px);line-height:1.14;font-weight:400;margin:0 0 12px}
-.experience p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.experience .type,.experience h3,.experience p,.experience .requirement{max-width:58%}.experience p{color:var(--muted);font-size:14px;margin:0 0 18px;text-shadow:0 2px 12px #0b151d}
 .requirement{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfc6b5;margin-top:auto;margin-bottom:18px}.requirement:before{content:'';height:6px;width:6px;flex:none;border-radius:50%;background:var(--gold)}
 .experience .launch{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:13px;font-weight:700;color:var(--gold);border-top:1px solid var(--line);padding-top:13px}.launch:after{content:'↗';font-size:18px}.launch:focus-visible{outline-offset:3px}
+.experience-art{position:absolute;z-index:1;right:-1%;bottom:42px;width:44%;height:88%;pointer-events:none;filter:drop-shadow(0 14px 12px #0008);transition:transform .35s ease,filter .35s ease}
+.experience-art:before{content:'';position:absolute;inset:8% 1% 2%;border:1px solid #e7bd784f;border-radius:50% 50% 14px 14px / 38% 38% 14px 14px;background:radial-gradient(ellipse at 50% 40%,#fff8e9 0,#eed8ad 54%,#a8794866 78%,transparent 79%);box-shadow:0 12px 34px #0005}
+.experience-art:after{content:'';position:absolute;inset:auto 5% 0;height:30%;background:linear-gradient(transparent,#111f29 88%);z-index:5}
+.experience-art img{position:absolute;bottom:-3%;right:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply;transform-origin:center bottom}
+.experience:hover .experience-art,.experience:focus-within .experience-art{transform:translateY(-5px) scale(1.035);filter:drop-shadow(0 18px 16px #0009)}
+.experience-art.duo img{width:82%}.experience-art.duo img:first-child{right:25%;transform:rotate(-3deg)}.experience-art.duo img:last-child{right:-13%;transform:rotate(3deg)}
+.experience-art.group{right:1%;width:48%}.experience-art.group img{width:55%}.experience-art.group img:nth-child(1){right:45%;transform:rotate(-4deg)}.experience-art.group img:nth-child(2){right:19%;z-index:2}.experience-art.group img:nth-child(3){right:-7%;transform:rotate(4deg)}
+.credits-experience .experience-art{right:3%;width:45%;height:105%;bottom:35px}.credits-experience .type,.credits-experience h3,.credits-experience p,.credits-experience .requirement{max-width:52%}
 .history-layout{display:grid;grid-template-columns:1fr 1.9fr;gap:clamp(25px,5vw,74px);align-items:start}
 .history-intro{max-width:400px}
 .history-intro p{color:var(--muted);font-size:15px}
@@ -66,8 +76,8 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
 .milestone h3{font-size:17px;margin:0 0 6px;font-weight:650}.milestone p{font-size:14px;color:var(--muted);margin:0}
 .sources{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sources a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .bottom{padding:24px 0 42px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:12px}.bottom strong{color:var(--cream);display:block}.bottom .back{color:var(--gold);white-space:nowrap}
-@media(max-width:850px){.hero{gap:25px;padding:42px 0}.experiences{grid-template-columns:1fr}.experience{min-height:210px}.history-layout{grid-template-columns:1fr 1.6fr;gap:24px}.artwork{aspect-ratio:1.15}nav{gap:14px}.motion-toggle{padding:6px 9px}}
-@media(max-width:620px){.site-header{flex-wrap:wrap;padding:13px 0;gap:8px}.brand-mark{width:37px;height:37px;font-size:21px}.brand{font-size:12px}nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}.motion-toggle{font-size:11px}.hero{grid-template-columns:1fr;gap:28px;padding:34px 0}.hero h1{font-size:clamp(48px,13vw,67px)}.hero p.lead{margin-bottom:20px}.artwork{aspect-ratio:1.15;max-width:470px;width:100%;justify-self:center}.section{padding:34px 0}.section-head{display:block}.section-head p{margin-top:9px}.history-layout{grid-template-columns:1fr}.history-intro{max-width:unset}.bosco-picture{max-width:380px;aspect-ratio:1.65}.milestone{grid-template-columns:64px 1fr;gap:12px}.year{font-size:23px}.bottom{align-items:start}}
+@media(max-width:850px){.hero{gap:25px;padding:42px 0}.experiences{grid-template-columns:1fr}.experience{min-height:250px}.history-layout{grid-template-columns:1fr 1.6fr;gap:24px}.artwork{aspect-ratio:1.15}nav{gap:14px}.motion-toggle{padding:6px 9px}}
+@media(max-width:620px){.site-header{flex-wrap:wrap;padding:13px 0;gap:8px}.brand-mark{width:37px;height:37px;font-size:21px}.brand{font-size:12px}nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}.motion-toggle{font-size:11px}.hero{grid-template-columns:1fr;gap:28px;padding:34px 0}.hero h1{font-size:clamp(48px,13vw,67px)}.hero p.lead{margin-bottom:20px}.artwork{aspect-ratio:1.15;max-width:470px;width:100%;justify-self:center}.section{padding:34px 0}.section-head{display:block}.section-head p{margin-top:9px}.experience{min-height:300px;padding:20px}.experience .type,.experience h3,.experience p,.experience .requirement,.credits-experience .type,.credits-experience h3,.credits-experience p,.credits-experience .requirement{max-width:68%}.experience-art,.credits-experience .experience-art{width:43%;height:72%;right:-5%;bottom:38px;opacity:.84}.experience-art.group{width:50%;right:-7%}.history-layout{grid-template-columns:1fr}.history-intro{max-width:unset}.bosco-picture{max-width:380px;aspect-ratio:1.65}.milestone{grid-template-columns:64px 1fr;gap:12px}.year{font-size:23px}.bottom{align-items:start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
@@ -109,6 +119,7 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
       <h3>Personajes que<br>cobran vida</h3>
       <p>Apunta la cámara a las figuras impresas de nuestro nacimiento y descubre los 17 marcadores que dan vida a sus personajes.</p>
       <span class="requirement">Cámara y marcador físico</span>
+      <div class="experience-art" data-character-art="bosco" aria-hidden="true"></div>
       <a class="launch" href="./nacimiento/index.html" aria-label="Entrar a Personajes que cobran vida">Entrar al nacimiento AR</a>
     </article>
     <article class="experience">
@@ -116,6 +127,7 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
       <h3>Una noche<br>en Belén</h3>
       <p>Entra en el pesebre tridimensional y contempla la Sagrada Familia y al ángel anunciador en un entorno inmersivo.</p>
       <span class="requirement">Celular y visor Cardboard, opcionales en vista 3D</span>
+      <div class="experience-art" data-character-art="jose" aria-hidden="true"></div>
       <a class="launch" href="./card/index.html" aria-label="Entrar a Una noche en Belén">Entrar a la experiencia VR</a>
     </article>
     <article class="experience">
@@ -123,6 +135,7 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
       <h3>Un nacimiento<br>en casa</h3>
       <p>Llévate ocho figuras del pesebre salesiano. Apunta al suelo con un dispositivo compatible y colócalas en tu hogar.</p>
       <span class="requirement">Móvil compatible con AR; vista 3D alternativa</span>
+      <div class="experience-art duo" data-character-art="maria jesus" aria-hidden="true"></div>
       <a class="launch" href="./casa/index.html" aria-label="Entrar a Un nacimiento en casa">Llevar el nacimiento a casa</a>
     </article>
     <article class="experience">
@@ -130,6 +143,7 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
       <h3>Personajes en<br>Tamaño Real</h3>
       <p>Contempla cada figura del nacimiento de manera individual y descubre la historia que representa dentro del pesebre.</p>
       <span class="requirement">Disponible en cualquier dispositivo</span>
+      <div class="experience-art duo" data-character-art="maria jose" aria-hidden="true"></div>
       <a class="launch" href="./galeria/index.html" aria-label="Entrar a Personajes en Tamaño Real">Explorar la galería</a>
     </article>
     <article class="experience credits-experience">
@@ -137,6 +151,7 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
       <h3>Conoce a quienes<br>hicieron posible la experiencia</h3>
       <p>Descubre a los estudiantes, personajes y talentos que unieron diseño, tecnología y creatividad para dar vida al Nacimiento Multimedia 4D.</p>
       <span class="requirement">17 estudiantes y dirección docente XR</span>
+      <div class="experience-art group" data-character-art="bosco maria jose" aria-hidden="true"></div>
       <a class="launch" href="./creditos/index.html" aria-label="Entrar a los créditos del proyecto">Conocer al equipo</a>
     </article>
   </div>
@@ -170,6 +185,25 @@ h2{font-size:clamp(32px,4.3vw,53px);margin-bottom:5px}.section-head p{max-width:
 <script>
 (() => {
 'use strict';
+// Reutilizar los recortes ya cargados en la portada sin duplicar sus datos embebidos.
+const characterSources = {
+  maria: '.artwork .maria',
+  jose: '.artwork .jose',
+  jesus: '.artwork .jesus',
+  bosco: '.bosco-picture img'
+};
+document.querySelectorAll('[data-character-art]').forEach(frame => {
+  frame.dataset.characterArt.split(' ').forEach(character => {
+    const source = document.querySelector(characterSources[character]);
+    if (!source) return;
+    const image = source.cloneNode(false);
+    image.className = 'character-' + character;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    frame.appendChild(image);
+  });
+});
 // Canvas navideño: partículas en coordenadas CSS, interacción por puntero y ráfagas.
 const canvas=document.getElementById('christmasCanvas');
 const ctx=canvas.getContext('2d');
