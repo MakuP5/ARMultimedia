@@ -16,11 +16,13 @@ No es necesario modificar el HTML ni JavaScript al subir las fotos. Si una image
 
 ## Realidad aumentada individual
 
-Cada ficha enlaza a `ar.html?personaje=nombre`. La escena carga únicamente el modelo correspondiente desde `nacimiento/modelos/`, lo ajusta a tamaño real aproximado y ofrece:
+Cada ficha enlaza a `ar.html?personaje=nombre`. La vista 3D carga el GLB correspondiente desde `nacimiento/modelos/`; Quick Look en iPhone/iPad abre el USDZ preexportado desde `nacimiento/modelos/usdz/`.
+
+Funciones disponibles:
 
 - vista 3D con rotación;
 - colocación sobre el suelo mediante WebXR en Android compatible;
-- conversión a USDZ para AR Quick Look en iPhone y iPad;
+- archivos USDZ preexportados para AR Quick Look en iPhone y iPad (`nacimiento/modelos/usdz/`);
 - controles para recolocar, girar y ajustar el tamaño.
 
 La realidad aumentada necesita HTTPS y conexión a Internet para cargar Three.js desde el CDN.

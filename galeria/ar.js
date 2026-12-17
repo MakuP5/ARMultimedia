@@ -7,6 +7,12 @@ const MODEL_FILES = {
   jose: "JoséOp.glb",
   jesus: "Niño_Jesús.glb"
 };
+const USDZ_DIRECTORY = "../nacimiento/modelos/usdz/";
+const USDZ_FILES = {
+  maria: "Virgen_María.usdz",
+  jose: "JoséOp.usdz",
+  jesus: "Niño_Jesús.usdz"
+};
 const AUTO_PLACE = true;
 const characters = {
   bosco: { name: "Don Bosco", role: "Tradición salesiana", height: 1.72 },
@@ -34,7 +40,8 @@ const character = characters[characterId];
 $("characterName").textContent = character.name;
 $("characterRole").textContent = character.role;
 $("backToGallery").href = `index.html#${characterId}`;
-$("appleLink").download = `${characterId}.usdz`;
+const usdzFilename = USDZ_FILES[characterId] || `${characterId}.usdz`;
+$("appleLink").href = new URL(`${USDZ_DIRECTORY}${usdzFilename}`, location.href).href;
 document.title = `${character.name} en AR · Nacimiento Multimedia 4D`;
 
 const scene = new THREE.Scene();
@@ -285,36 +292,6 @@ $("scale").addEventListener("input", event => { scaleFactor = Number(event.targe
 $("exit").addEventListener("click", () => session?.end());
 $("arControls").addEventListener("beforexrselect", event => event.preventDefault());
 
-let appleUrl = null;
-let exporting = false;
-$("prepareApple").addEventListener("click", async () => {
-  if (exporting || !modelLoaded) return;
-  exporting = true;
-  $("prepareApple").disabled = true;
-  $("status").textContent = "Preparando el personaje para AR Quick Look…";
-  try {
-    const { USDZExporter } = await import("three/addons/exporters/USDZExporter.js");
-    const copy = characterRoot.clone(true);
-    copy.position.set(0, 0, 0);
-    copy.rotation.set(0, 0, 0);
-    copy.scale.setScalar(1);
-    copy.updateMatrixWorld(true);
-    const bytes = await new USDZExporter().parseAsync(copy, { maxTextureSize: 1024 });
-    if (appleUrl) URL.revokeObjectURL(appleUrl);
-    appleUrl = URL.createObjectURL(new Blob([bytes], { type: "model/vnd.usdz+zip" }));
-    $("appleLink").href = appleUrl;
-    $("appleLink").hidden = false;
-    $("prepareApple").hidden = true;
-    $("status").textContent = "Pulsa «Abrir personaje en AR» para colocarlo.";
-  } catch (error) {
-    console.warn(error);
-    $("status").textContent = "No se pudo preparar este modelo para Quick Look.";
-  } finally {
-    exporting = false;
-    $("prepareApple").disabled = false;
-  }
-});
-
 async function detectSupport() {
   const loaded = await modelReady;
   let webXR = false;
@@ -323,7 +300,8 @@ async function detectSupport() {
   try { appleAR = document.createElement("a").relList.supports("ar"); } catch (_) {}
   $("start").disabled = !(loaded && webXR);
   $("start").hidden = !webXR;
-  $("prepareApple").hidden = !(loaded && appleAR);
+  $("appleLink").hidden = !appleAR;
+  if (appleAR) $("status").textContent = "Pulsa «Abrir personaje en AR» para colocarlo.";
   if (!webXR && !appleAR && loaded) $("status").textContent = "Vista 3D disponible. Abre esta página en un móvil compatible para usar AR.";
 }
 detectSupport();
